@@ -76,7 +76,7 @@ variable "instance_type" {
 variable "key_name" {
   description = "EC2 keypair"
   type        = string
-  default     = "key"
+  default     = "new-mum"
 }
 
 variable "instance_name" {
