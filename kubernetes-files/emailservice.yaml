@@ -28,7 +28,7 @@ spec:
               - ALL
           privileged: false
           readOnlyRootFilesystem: true
-        image: 380401150548.dkr.ecr.ap-south-1.amazonaws.com/emailservice:3
+        image: 380401150548.dkr.ecr.ap-south-1.amazonaws.com/emailservice:4
         ports:
         - containerPort: 8080
         env:
