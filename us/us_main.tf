@@ -46,7 +46,7 @@ data "aws_security_group" "default" {
 # --------------------------------------------------
 
 resource "aws_iam_role" "master" {
-  name = "govind-eks-master-us-east-1"
+  name = "utkarsh-eks-master-us-east-1"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -83,7 +83,7 @@ resource "aws_iam_role_policy_attachment" "AmazonEKSVPCResourceController" {
 # --------------------------------------------------
 
 resource "aws_iam_role" "worker" {
-  name = "govind-eks-worker-us-east-1"
+  name = "utkarsh-eks-worker-us-east-1"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -105,7 +105,7 @@ resource "aws_iam_role" "worker" {
 # --------------------------------------------------
 
 resource "aws_iam_policy" "autoscaler" {
-  name = "govind-eks-autoscaler-us-east-1"
+  name = "utkarsh-eks-autoscaler-us-east-1"
 
   policy = jsonencode({
     Version = "2012-10-17"
@@ -166,7 +166,7 @@ resource "aws_iam_instance_profile" "worker" {
     aws_iam_role.worker
   ]
 
-  name = "govind-eks-worker-profile-us-east-1"
+  name = "utkarsh-eks-worker-profile-us-east-1"
 
   role = aws_iam_role.worker.name
 }
@@ -183,7 +183,7 @@ resource "aws_eks_cluster" "eks" {
   access_config {
     authentication_mode                         = "API_AND_CONFIG_MAP"
     bootstrap_cluster_creator_admin_permissions = true
-
+	}
   
   vpc_config {
     subnet_ids = slice(data.aws_subnets.default.ids, 0, 2)
